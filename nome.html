@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Notas Escolar</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#003366;
+}
+
+form{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    background:#0066cc;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#004c99;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+th{
+    background:#003366;
+    color:white;
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+td{
+    padding:8px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+.apto{
+    color:green;
+    font-weight:bold;
+}
+
+.recurso{
+    color:orange;
+    font-weight:bold;
+}
+
+.naoapto{
+    color:red;
+    font-weight:bold;
+}
+
+.table-container{
+    overflow-x:auto;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Ficha de Avaliação Escolar</h1>
+
+<form id="formAluno">
+
+<div class="form-grid">
+
+<input type="text" id="escola" placeholder="Escola" required>
+
+<input type="text" id="curso" placeholder="Curso" required>
+
+<input type="text" id="nome" placeholder="Nome do Aluno" required>
+
+<input type="text" id="numeroAluno" placeholder="Número do Aluno" required>
+
+<input type="text" id="bi" placeholder="Número do BI" required>
+
+<input type="text" id="telefone" placeholder="Telefone" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="text" id="turma" placeholder="Turma" required>
+
+<input type="text" id="turno" placeholder="Turno" required>
+
+<input type="text" id="classe" placeholder="Classe" required>
+
+<input type="text" id="disciplina" placeholder="Disciplina" required>
+
+<input type="number" id="mac" placeholder="Nota MAC" min="0" max="20" step="0.1" required>
+
+<input type="number" id="pp" placeholder="Nota PP" min="0" max="20" step="0.1" required>
+
+<input type="number" id="pe" placeholder="Nota PE" min="0" max="20" step="0.1" required>
+
+</div>
+
+<button type="submit">Adicionar à Tabela</button>
+
+</form>
+
+<div class="table-container">
+<table>
+
+<thead>
+<tr>
+<th>Escola</th>
+<th>Curso</th>
+<th>Nome</th>
+<th>Nº Aluno</th>
+<th>BI</th>
+<th>Telefone</th>
+<th>Email</th>
+<th>Turma</th>
+<th>Turno</th>
+<th>Classe</th>
+<th>Disciplina</th>
+<th>MAC</th>
+<th>PP</th>
+<th>PE</th>
+<th>Média</th>
+<th>Condição / Observação</th>
+</tr>
+</thead>
+
+<tbody id="tabelaDados"></tbody>
+
+</table>
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("formAluno").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let escola = document.getElementById("escola").value;
+let curso = document.getElementById("curso").value;
+let nome = document.getElementById("nome").value;
+let numeroAluno = document.getElementById("numeroAluno").value;
+let bi = document.getElementById("bi").value;
+let telefone = document.getElementById("telefone").value;
+let email = document.getElementById("email").value;
+let turma = document.getElementById("turma").value;
+let turno = document.getElementById("turno").value;
+let classe = document.getElementById("classe").value;
+let disciplina = document.getElementById("disciplina").value;
+
+let mac = parseFloat(document.getElementById("mac").value);
+let pp = parseFloat(document.getElementById("pp").value);
+let pe = parseFloat(document.getElementById("pe").value);
+
+let media = ((mac + pp + pe) / 3).toFixed(1);
+
+let observacao = "";
+let classeObs = "";
+
+if(media >= 10){
+    observacao = "Apto";
+    classeObs = "apto";
+}
+else if(media >= 8){
+    observacao = "Recurso";
+    classeObs = "recurso";
+}
+else{
+    observacao = "Não Apto";
+    classeObs = "naoapto";
+}
+
+let linha = `
+<tr>
+<td>${escola}</td>
+<td>${curso}</td>
+<td>${nome}</td>
+<td>${numeroAluno}</td>
+<td>${bi}</td>
+<td>${telefone}</td>
+<td>${email}</td>
+<td>${turma}</td>
+<td>${turno}</td>
+<td>${classe}</td>
+<td>${disciplina}</td>
+<td>${mac}</td>
+<td>${pp}</td>
+<td>${pe}</td>
+<td>${media}</td>
+<td class="${classeObs}">${observacao}</td>
+</tr>
+`;
+
+document.getElementById("tabelaDados").innerHTML += linha;
+
+document.getElementById("formAluno").reset();
+
+});
+
+</script>
+
+</body>
+</html>

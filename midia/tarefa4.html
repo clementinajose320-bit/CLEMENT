@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Site com Tabelas e Listas Estilizadas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff9c4, #ffe082);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #8d6e63;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+        }
+
+        section {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #8d6e63;
+            border-bottom: 3px solid #ffe082;
+            padding-bottom: 5px;
+        }
+
+        /* Estilo da Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #8d6e63;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fff3e0;
+        }
+
+        tr:hover {
+            background-color: #ffe082;
+            cursor: pointer;
+        }
+
+        /* Estilo das Listas */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            background-color: #ffe082;
+            margin: 8px 0;
+            padding: 10px;
+            border-left: 6px solid #8d6e63;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        ul li:hover {
+            background-color: #ffca28;
+            transform: scale(1.05);
+        }
+
+        ol {
+            padding-left: 20px;
+        }
+
+        ol li {
+            margin: 8px 0;
+            font-weight: bold;
+            color: #6d4c41;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #8d6e63;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        Meu Site com Tabelas e Listas
+    </header>
+
+    <section>
+        <h2> Lista de Disciplinas</h2>
+        <ul>
+            <li>Matemática</li>
+            <li>Português</li>
+            <li>Informática</li>
+            <li>Física</li>
+        </ul>
+
+        <h2> Passos para Criar um Site</h2>
+        <ol>
+            <li>Criar o ficheiro HTML</li>
+            <li>Adicionar CSS</li>
+            <li>Testar no navegador</li>
+            <li>Publicar no GitHub</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2> Tabela de Notas</h2>
+        <table border="0">
+            <tr>
+                <th>Nome</th>
+                <th>Disciplina</th>
+                <th>Nota</th>
+            </tr>
+            <tr>
+                <td>João</td>
+                <td>Matemática</td>
+                <td>15</td>
+            </tr>
+            <tr>
+                <td>Maria</td>
+                <td>Português</td>
+                <td>18</td>
+            </tr>
+            <tr>
+                <td>Carlos</td>
+                <td>Informática</td>
+                <td>17</td>
+            </tr>
+        </table>
+    </section>
+
+    <footer>
+        © 2026 -clementina
+    </footer>
+
+</body>
+
+</html>
